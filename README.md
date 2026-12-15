@@ -40,7 +40,7 @@ Starting closer to zero noise pulls the samples toward the policy's most likely 
 | $s = 0.9$ | 1.83 | – |
 | $s = 0.8$ | 1.93 | 2.04 |
 | $s = 0.7$ | 1.90 | – |
-| $s = 0.8$, 32 candidates (2× compute) | 2.23 | 2.03 |
+| $s = 0.8$, 32 candidates (1.57× compute) | 2.23 | 2.03 |
 
 Doubling the candidates did not help on average, so the final planner keeps the baseline's 16.
 
