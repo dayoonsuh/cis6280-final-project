@@ -1,0 +1,15 @@
+start Sun Dec 13 04:47:41 UTC 2026 commit 9540172 Tesla T4
+ assignment/planning/colab.ipynb        | 220 ++++++++++++++++++++++++++++++---
+ assignment/training/planning/agent.py  |   6 +-
+ assignment/training/training/policy.py |   5 +-
+ 3 files changed, 213 insertions(+), 18 deletions(-)
+seed 0 start Sun Dec 13 04:47:43 UTC 2026
+{"policy": "/opt/stack-assets/stack-baseline/df-smwm-c1-sigma04.pt", "config": {"candidates": 16, "generate": 16, "execute": 1, "tau": 0.25, "noise_scale": 0.8}, "sample_seed": 0, "episodes": 300, "success": 0.056666666666666664, "reached": {"placed>=1": 0.8966666666666666, "placed>=2": 0.6833333333333333, "placed>=3": 0.36333333333333334, "placed>=4": 0.09}, "max_placed_hist": {"0": 31, "1": 64, "2": 96, "3": 82, "4": 27}, "grasped": 1.0, "lifted": 0.98, "mean_steps_success": 1571.764705882353, "ground_fall_episodes": 0.03666666666666667, "mean_max_placed": 2.033333333333333, "wall_s": 14568.9}
+seed 0 end Sun Dec 13 08:50:33 UTC 2026
+seed 2 start Sun Dec 13 08:50:33 UTC 2026
+{"policy": "/opt/stack-assets/stack-baseline/df-smwm-c1-sigma04.pt", "config": {"candidates": 16, "generate": 16, "execute": 1, "tau": 0.25, "noise_scale": 0.8}, "sample_seed": 2, "episodes": 300, "success": 0.09666666666666666, "reached": {"placed>=1": 0.89, "placed>=2": 0.7, "placed>=3": 0.35333333333333333, "placed>=4": 0.14}, "max_placed_hist": {"0": 33, "1": 57, "2": 104, "3": 64, "4": 42}, "grasped": 1.0, "lifted": 0.9533333333333334, "mean_steps_success": 1570.4137931034484, "ground_fall_episodes": 0.023333333333333334, "mean_max_placed": 2.0833333333333335, "wall_s": 14209.2}
+seed 2 end Sun Dec 13 12:47:23 UTC 2026
+seed 3 start Sun Dec 13 12:47:23 UTC 2026
+{"policy": "/opt/stack-assets/stack-baseline/df-smwm-c1-sigma04.pt", "config": {"candidates": 16, "generate": 16, "execute": 1, "tau": 0.25, "noise_scale": 0.8}, "sample_seed": 3, "episodes": 300, "success": 0.07, "reached": {"placed>=1": 0.89, "placed>=2": 0.6633333333333333, "placed>=3": 0.33, "placed>=4": 0.10333333333333333}, "max_placed_hist": {"0": 33, "1": 68, "2": 100, "3": 68, "4": 31}, "grasped": 1.0, "lifted": 0.9566666666666667, "mean_steps_success": 1618.0, "ground_fall_episodes": 0.03666666666666667, "mean_max_placed": 1.9866666666666666, "wall_s": 14098.5}
+seed 3 end Sun Dec 13 16:42:23 UTC 2026
+all done Sun Dec 13 16:42:23 UTC 2026

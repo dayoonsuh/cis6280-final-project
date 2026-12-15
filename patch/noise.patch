@@ -1,0 +1,49 @@
+diff --git a/assignment/training/planning/agent.py b/assignment/training/planning/agent.py
+index 8fe66f7..dbb3b02 100644
+--- a/assignment/training/planning/agent.py
++++ b/assignment/training/planning/agent.py
+@@ -87,9 +87,11 @@ class GoalPlanningAgent(LatentPolicyAgent):
+     Call reset(goal_frames, init_frame, seed) per episode and step(frame) every STRIDE steps.
+     """
+ 
+-    def __init__(self, policy_path, device='cuda', candidates=16, tau=.25, **kwargs):
++    def __init__(self, policy_path, device='cuda', candidates=16, tau=.25, noise_scale=1.0, **kwargs):
+         super().__init__(policy_path, device, **kwargs)
+         self.candidates, self.tau = candidates, tau
++        # Scale of the policy's starting noise for the candidates (1 = course baseline).
++        self.noise_scale = float(noise_scale)
+         self.goals = None
+ 
+     def reset(self, goal_frames=None, init_frame=None, seed=None):
+@@ -128,7 +130,7 @@ class GoalPlanningAgent(LatentPolicyAgent):
+             pctx = [self.history[0]]*(self.policy.cfg.context-len(self.history))+self.history
+             n = self.candidates
+             blocks = self.policy.sample(torch.stack(pctx)[None].expand(n, -1, -1), self.generate, self.n_steps,
+-                                        self.lag, self.generator)
++                                        self.lag, self.generator, noise_scale=self.noise_scale)
+             best = 0
+             if n > 1:
+                 # Pair the C-1 earlier context frames with the C-1 blocks executed after them,
+diff --git a/assignment/training/training/policy.py b/assignment/training/training/policy.py
+index b1e11cb..5374817 100644
+--- a/assignment/training/training/policy.py
++++ b/assignment/training/training/policy.py
+@@ -179,7 +179,7 @@ class DFPolicy(nn.Module):
+         return (err*mask).sum()/mask.sum().clamp(min=1)
+ 
+     @torch.no_grad()
+-    def sample(self, z, steps=None, n_steps=10, lag=0, generator=None):
++    def sample(self, z, steps=None, n_steps=10, lag=0, generator=None, noise_scale=1.0):
+         """Generate `steps` action blocks by Euler integration from t=1 (noise) to t=0 (data).
+ 
+         lag=0: all tokens share one noise level at each step (full-sequence generation).
+@@ -188,6 +188,9 @@ class DFPolicy(nn.Module):
+         """
+         h = steps or self.cfg.horizon
+         x = torch.randn(len(z), h, self.cfg.action_dim, device=z.device, generator=generator)
++        if noise_scale != 1.0:
++            # noise_scale < 1 starts closer to the policy's mode (same randn draw; 1 = unchanged)
++            x = x*noise_scale
+         offset = torch.arange(h, device=z.device)*lag
+         for s in range(n_steps+(h-1)*lag):
+             t_now = (1-(s-offset)/n_steps).clamp(0, 1)

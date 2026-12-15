@@ -84,3 +84,20 @@ For headless GPU rendering on Linux servers, set `export MUJOCO_GL=egl` before r
 
 - **[Simulator Guide (`docs/SIMULATOR.md`)](docs/SIMULATOR.md)** — Local installation, interactive macOS and Linux playback, observation and action spaces, and offscreen rendering.
 - **Task and Data Specification ([`docs/SHARPA_BOX_STACKING.md`](docs/SHARPA_BOX_STACKING.md), [`docs/SHARPA_VARIED_BOXES.md`](docs/SHARPA_VARIED_BOXES.md))** — Scene generation, 25-DoF action semantics, support-graph tower scoring, and per-step contact labels.
+
+## Submission notes (frozen code)
+
+**Base and patch.** This repository is the course repo at commit
+`9540172640099ac764e3eeca52d09265dbb018fb` plus an 11-line patch to
+`assignment/training/planning/agent.py` and `assignment/training/training/policy.py`
+(the `noise_scale` argument, see "Code changes"). The patch is also in `patch/noise.patch`.
+`assignment/planning/colab.ipynb` was re-run and differs only in stored cell outputs.
+The official runs were made with the patch uncommitted, so the `code` field in their JSON
+files reads `9540172...-dirty`.
+
+**Where the numbers come from.**
+- `results/noise08-val300/`: the three official `evaluate.py` reports (300 scenes, seeds 0, 2, 3), with `run.sh` and `run.log`.
+- `results/expb/`: score vs compute (baseline and N = 4, 8, 16, 32; 100 scenes, seed 0), with `run.sh` and `run.log`. The N = 16, c = 0.8 run is `expb/n08_c16`.
+- `results/expa/`: noise-scale sweep (c = 0.7 and 0.9; 100 scenes, seed 0, N = 16), with `run.sh` and `run.log`. The c = 0.8 run and the baseline are the `n08_c16` and `base_c16` folders in `results/expb/`.
+- `scripts/failure.py`: failure statistics, run on `results/noise08-val300/*.json`.
+- `scripts/bootstrap_summary.py`: paired bootstrap intervals for Experiments A and B. Its paths are those of our VM (`~/eval-runs/expa`, `~/eval-runs/expb`); its printed output is `results/bootstrap_summary_output.txt`.

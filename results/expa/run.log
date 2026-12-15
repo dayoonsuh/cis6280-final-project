@@ -1,0 +1,13 @@
+start Mon Dec 14 02:11:07 AM UTC 2026 commit 9540172 Tesla T4
+n07_c16 start Mon Dec 14 02:11:09 AM UTC 2026
+{"policy": "/opt/stack-assets/stack-baseline/df-smwm-c1-sigma04.pt", "config": {"candidates": 16, "generate": 16, "execute": 1, "tau": 0.25, "noise_scale": 0.7}, "sample_seed": 0, "episodes": 100, "success": 0.08, "reached": {"placed>=1": 0.89, "placed>=2": 0.69, "placed>=3": 0.35, "placed>=4": 0.1}, "max_placed_hist": {"0": 11, "1": 20, "2": 34, "3": 25, "4": 10}, "grasped": 1.0, "lifted": 0.99, "mean_steps_success": 1539.75, "ground_fall_episodes": 0.02, "mean_max_placed": 2.03, "wall_s": 4695.0}
+n07_c16 end Mon Dec 14 03:29:25 AM UTC 2026
+n09_c16 start Mon Dec 14 03:29:25 AM UTC 2026
+start Mon Dec 14 03:48:42 AM UTC 2026 commit 9540172 Tesla T4
+n07_c16 done, skipping
+n09_c16 start Mon Dec 14 03:48:42 AM UTC 2026
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+{"policy": "/opt/stack-assets/stack-baseline/df-smwm-c1-sigma04.pt", "config": {"candidates": 16, "generate": 16, "execute": 1, "tau": 0.25, "noise_scale": 0.9}, "sample_seed": 0, "episodes": 100, "success": 0.05, "reached": {"placed>=1": 0.88, "placed>=2": 0.6, "placed>=3": 0.28, "placed>=4": 0.07}, "max_placed_hist": {"0": 12, "1": 28, "2": 32, "3": 21, "4": 7}, "grasped": 0.99, "lifted": 0.93, "mean_steps_success": 1487.6, "ground_fall_episodes": 0.02, "mean_max_placed": 1.83, "wall_s": 4724.7}
+n09_c16 end Mon Dec 14 04:48:11 AM UTC 2026
+all done Mon Dec 14 04:48:11 AM UTC 2026
